@@ -80,7 +80,7 @@ jobs:
         id: package
         if: inputs.release-type == 'github'
         run: |
-          VERSION="$(bun -e 'console.log(require("artifact/package.json").version)')"
+          VERSION="$(bun -e 'console.log(require("./artifact/package.json").version)')"
 
           echo "version=${VERSION}" >> "$GITHUB_OUTPUT"
 
