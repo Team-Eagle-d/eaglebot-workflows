@@ -99,12 +99,12 @@ jobs:
         if: inputs.release-type == 'github'
         env:
           GH_TOKEN: ${{ secrets.GH_TOKEN }}
-          GITHUB_REPOSITORY: ${{ inputs.artifact-repository }}
+          GH_REPO: ${{ inputs.artifact-repository }}
           VERSION: ${{ steps.package.outputs.version }}
           ARTIFACT_RUN_ID: ${{ inputs.artifact-run-id }}
         run: |
           SOURCE_SHA="$(gh api \
-            "repos/${GITHUB_REPOSITORY}/actions/runs/${ARTIFACT_RUN_ID}" \
+            "repos/${GH_REPO}/actions/runs/${ARTIFACT_RUN_ID}" \
             --jq '.head_sha')"
 
           gh release create "v${VERSION}" ./release/*.tgz \
