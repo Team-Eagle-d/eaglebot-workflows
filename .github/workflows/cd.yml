@@ -17,7 +17,7 @@ on:
 
       artifact-run-id:
         description: CI id
-        type: number
+        type: string
         required: true
 
       # releases
